@@ -1,0 +1,31 @@
+{
+    "name": "task-tracker-cli",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "dev": "tsc src/index.ts",
+        "typecheck": "tsc --noEmit",
+        "lint": "biome check .",
+        "lint:fix": "biome check --write .",
+        "format": "biome format --write ."
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/kieuquangduy/task-tracker-cli.git"
+    },
+    "keywords": [],
+    "type": "module",
+    "bugs": {
+        "url": "https://github.com/kieuquangduy/task-tracker-cli/issues"
+    },
+    "homepage": "https://github.com/kieuquangduy/task-tracker-cli#readme",
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.9",
+        "@types/node": "^26.6.11",
+        "typescript": "^7.0.2"
+    }
+}
