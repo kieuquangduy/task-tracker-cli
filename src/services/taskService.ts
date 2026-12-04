@@ -1,4 +1,4 @@
-import { findAll, saveAll } from "../repositories/taskRepository.js";
+import { readTasks, writeTasks } from "../repositories/taskRepository.js";
 import type { Task, TaskStatus } from "../types/task.js";
 
 // Validate and normalize task description
@@ -27,7 +27,7 @@ function getNextId(tasks: Task[]): number {
 // Add a new task
 export async function addTask(description: string): Promise<Task> {
     const normalizedDescription = normalizeDescription(description);
-    const tasks = await findAll();
+    const tasks = await readTasks();
 
     const now = new Date().toISOString();
 
@@ -40,7 +40,7 @@ export async function addTask(description: string): Promise<Task> {
     };
 
     tasks.push(newTask);
-    await saveAll(tasks);
+    await writeTasks(tasks);
 
     return newTask;
 }
@@ -50,7 +50,7 @@ export async function updateTask(id: number, description: string): Promise<Task>
     validateTaskId(id);
 
     const normalizedDescription = normalizeDescription(description);
-    const tasks = await findAll();
+    const tasks = await readTasks();
 
     const existingTask = tasks.find((task) => task.id === id);
 
@@ -66,7 +66,7 @@ export async function updateTask(id: number, description: string): Promise<Task>
 
     const updatedTasks = tasks.map((task) => (task.id === id ? updatedTask : task));
 
-    await saveAll(updatedTasks);
+    await writeTasks(updatedTasks);
 
     return updatedTask;
 }
@@ -75,7 +75,7 @@ export async function updateTask(id: number, description: string): Promise<Task>
 export async function deleteTask(id: number): Promise<void> {
     validateTaskId(id);
 
-    const tasks = await findAll();
+    const tasks = await readTasks();
     const existingTask = tasks.find((task) => task.id === id);
 
     if (!existingTask) {
@@ -84,14 +84,14 @@ export async function deleteTask(id: number): Promise<void> {
 
     const remainingTasks = tasks.filter((task) => task.id !== id);
 
-    await saveAll(remainingTasks);
+    await writeTasks(remainingTasks);
 }
 
 // Update task status
 async function updateTaskStatus(id: number, status: TaskStatus): Promise<Task> {
     validateTaskId(id);
 
-    const tasks = await findAll();
+    const tasks = await readTasks();
     const existingTask = tasks.find((task) => task.id === id);
 
     if (!existingTask) {
@@ -106,7 +106,7 @@ async function updateTaskStatus(id: number, status: TaskStatus): Promise<Task> {
 
     const updatedTasks = tasks.map((task) => (task.id === id ? updatedTask : task));
 
-    await saveAll(updatedTasks);
+    await writeTasks(updatedTasks);
 
     return updatedTask;
 }
@@ -123,7 +123,7 @@ export async function markTaskDone(id: number): Promise<Task> {
 
 // List tasks, optionally filtered by status
 export async function listTasks(status?: TaskStatus): Promise<Task[]> {
-    const tasks = await findAll();
+    const tasks = await readTasks();
 
     if (status === undefined) {
         return tasks;
